@@ -102,8 +102,13 @@ async function init(stage) {
     if (splats || !ASSETS.splat) return splats;
     const GS = await import('@mkkellogg/gaussian-splats-3d');
     splats = new GS.DropInViewer({ sharedMemoryForWorkers: false, gpuAcceleratedSort: false, sceneRevealMode: GS.SceneRevealMode.Instant });
-    // the file is already scaled and placed like the mesh on the page
-    await splats.addSplatScene(ASSETS.splat, { showLoadingUI: false, splatAlphaRemovalThreshold: 5 });
+    // the file is already scaled and placed like the mesh on the page.
+    // It is downloaded here first: GitHub Pages sends it compressed, and the library would size its buffer
+    // from the compressed length; a local copy (blob) reports the real size.
+    const blob = await (await fetch(ASSETS.splat)).blob();
+    const url = URL.createObjectURL(blob);
+    await splats.addSplatScene(url, { format: GS.SceneFormat.Splat, showLoadingUI: false, splatAlphaRemovalThreshold: 5 });
+    URL.revokeObjectURL(url);
     scene.add(splats);
     splats.visible = mode === 'splats';
     return splats;
