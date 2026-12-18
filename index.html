@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alessandra Stramiglio</title>
+  <meta name="description" content="Alessandra Stramiglio, PhD candidate at the University of Bologna: 3D computer vision, 3D Gaussian Splatting, evaluation of machine learning systems.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <!-- preview when the link is shared (LinkedIn, email, chats) -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Alessandra Stramiglio">
+  <meta property="og:description" content="Alessandra Stramiglio, PhD candidate at the University of Bologna: 3D computer vision, 3D Gaussian Splatting, evaluation of machine learning systems.">
+  <meta property="og:url" content="https://alestrami.github.io/">
+  <meta property="og:image" content="https://alestrami.github.io/images/photo.jpg">
+  <meta property="og:image:alt" content="Portrait of Alessandra Stramiglio">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://alestrami.github.io/">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/",
+        "@mkkellogg/gaussian-splats-3d": "https://cdn.jsdelivr.net/npm/@mkkellogg/gaussian-splats-3d@0.4.7/build/gaussian-splats-3d.module.js" } }
+  </script>
+  <script type="module" src="js/viewer.js"></script>
+  <script type="module" src="js/playground.js"></script>
+</head>
+<body id="top">
+
+<header class="topbar">
+  <div class="inner">
+    <a class="brand" href="#">Alessandra Stramiglio</a>
+    <nav>
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="cv.html">CV</a>
+      <a href="#publications">Publications</a>
+      <a href="play.html" class="nav-play">Playground<span class="fireflies" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></span></a>
+      
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- ===== About ===== -->
+  <section id="about" class="hero" style="margin-top:0">
+    <div class="text">
+      <h1>Alessandra Stramiglio</h1>
+      <p class="role">PhD candidate in Data Science and Computation &middot; University of Bologna</p>
+      <div class="bio">
+        <p>My main interest is <strong>3D computer vision</strong>. I have worked on autoencoders for
+          3D Gaussian Splatting and on mesh extraction from Gaussian Splatting. In June 2025 I joined the
+          <a href="https://cvlab.unibo.it/">Computer Vision Lab (CVLab)</a> at the University of Bologna.</p>
+        <p>My PhD is funded by the PNRR and co-funded by <strong>Automobili Lamborghini</strong>. During the PhD I was
+          also invited to spend six months at <strong>AUDI AG</strong> on a research exchange. The defence is expected in March&ndash;April 2027.</p>
+      </div>
+      <div class="links">
+        <a class="pill" href="mailto:alessandra.stramiglio@hotmail.it">Email</a>
+        <a class="pill" href="https://scholar.google.com/citations?user=5YCCeUMAAAAJ">Google Scholar</a>
+        <a class="pill" href="https://github.com/alestrami">GitHub</a>
+        <a class="pill" href="https://www.linkedin.com/in/alestrami/">LinkedIn</a>
+        <a class="pill" href="Stramiglio_CV.pdf">CV (PDF)</a>
+      </div>
+    </div>
+    <img src="images/photo.jpg" alt="Portrait of Alessandra Stramiglio">
+  </section>
+
+  <section>
+    <h2>Research interests</h2>
+    <ul class="interests">
+      <li><strong>3D Gaussian Splatting:</strong> compact latent representations for reconstruction and generation.</li>
+      <li><strong>From splats to surfaces:</strong> mesh extraction from Gaussian Splatting.</li>
+      <li><strong>Evaluation of ML models:</strong> explainability, uncertainty and conformal prediction, evaluation of LLMs.</li>
+    </ul>
+    <figure class="viewer-figure">
+      <div class="stage" id="viewer">
+        <canvas tabindex="0" aria-label="Interactive 3D view of a daruma doll"></canvas>
+        <span class="hint">drag to rotate &middot; scroll or pinch to zoom</span>
+      </div>
+      <div class="modes" role="group" aria-label="Representation">
+        <button type="button" data-mode="splats">Gaussian Splatting</button>
+        <button type="button" data-mode="mesh">Mesh</button>
+      </div>
+      <div class="modes sub" role="group" aria-label="Mesh view" hidden>
+        <button type="button" data-shade="colour">Colour</button>
+        <button type="button" data-shade="tris">Triangles</button>
+        <button type="button" data-shade="quads">Quads</button>
+        <span class="shade-note" data-for="colour">Colours as filmed, with the light of that day baked in.</span>
+        <span class="shade-note" data-for="tris">The same surface simplified to 4,000 triangles: an irregular layout, typical of meshes extracted from 3D data.</span>
+        <span class="shade-note" data-for="quads">The same surface remeshed into about 2,100 quadrilaterals with Instant Meshes: a regular grid that follows the shape, closer to how an artist would model it.</span>
+      </div>
+      <figcaption>
+        A daruma I filmed with my phone, reconstructed with public methods: the splats come from 3D Gaussian Splatting, the mesh from 2D Gaussian Splatting.
+        <span class="aside"><strong>What is a daruma?</strong> A hollow, round Japanese doll modelled on Bodhidharma,
+        the monk traditionally regarded as the founder of Zen Buddhism. Its name is the Japanese form of his, which comes from
+        the Sanskrit <em>dharma</em>: teaching, or truth. The daruma stands for perseverance and for wishes that come true.
+        It is weighted at the bottom, so it always gets back up when knocked over (<em>nanakorobi yaoki</em>,
+        &ldquo;fall seven times, get up eight&rdquo;), and it comes with blank eyes: you paint one when you make a wish,
+        and the other when the wish comes true. I brought this one back from Japan; it is purple, a colour often
+        associated with health and longevity.</span>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- ===== News ===== -->
+  <section id="news">
+    <h2>News</h2>
+    <ul class="news">
+      <li><span class="date">12/2026</span><span>My thesis was approved by the external reviewers; defence expected in March&ndash;April 2027.</span></li>
+      <li><span class="date">10/2026</span><span>PhD thesis submitted: <em>Behind the Measure: Criterion Underspecification in Evaluation, Supervision, and Deployment</em>.</span></li>
+      <li><span class="date">10/2026</span><span>Invited talk on compact representations of 3D Gaussian Splatting at the <strong>Data Science Tech Forum, Verizon Connect</strong>, Florence.</span></li>
+      <li><span class="date">08/2026</span><span>Presented <em>How to Evaluate and Refine Your CAM</em> at <strong>ICPR 2026</strong>, Lyon.</span></li>
+      <li><span class="date">04/2026</span><span>Back from a six-month research exchange at <strong>AUDI AG</strong>, Ingolstadt.</span></li>
+      <li><span class="date">03/2026</span><span>Presented <em>Explicit vs. Implicit Biographies</em> at <strong>Wiki Workshop 2026</strong>.</span></li>
+      <li><span class="date">07/2025</span><span>Attended the <strong>International Computer Vision Summer School (ICVSS 2025)</strong>, Sicily.</span></li>
+      <li><span class="date">06/2025</span><span>Joined the <a href="https://cvlab.unibo.it/"><strong>Computer Vision Lab (CVLab)</strong></a>, University of Bologna, working on 3D Gaussian Splatting.</span></li>
+    </ul>
+    <details>
+      <summary>Earlier news</summary>
+      <ul class="news">
+        <li><span class="date">07/2024</span><span>Presented <em>ConformaSight</em> at <strong>xAI 2024</strong>, Valletta.</span></li>
+        <li><span class="date">02/2024</span><span>Invited talk on the safety and verification of large language models at AUDI AG (online).</span></li>
+        <li><span class="date">11/2023</span><span>Started the PhD in Data Science and Computation at the University of Bologna, with a PNRR scholarship co-funded by Automobili Lamborghini.</span></li>
+      </ul>
+    </details>
+  </section>
+
+  <!-- ===== Publications ===== -->
+  <section id="publications">
+    <h2>Publications</h2>
+
+
+    <div class="pub">
+      <div class="thumb"><img src="images/pubs/icpr2026_cam.png" alt="GradCAM++ maps on an image of a goldfish" loading="lazy"></div>
+      <div class="body">
+        <span class="tile">ICPR<small>2026</small></span>
+        <p class="title">How to Evaluate and Refine Your CAM</p>
+        <p class="authors">L. Domeniconi, <strong>A. Stramiglio</strong>, M. Lombardi, S. Salti</p>
+        <p class="venue">International Conference on Pattern Recognition (ICPR 2026), LNCS vol. 16815, Springer</p>
+        <p class="buttons"><a href="https://link.springer.com/book/10.1007/978-3-032-31663-9">[proceedings]</a> <a href="https://github.com/liuktc/RefineCAM">[code]</a> <a href="https://refinecam.github.io/">[project page]</a> <a href="files/Stramiglio_ICPR2026_poster.pdf">[poster]</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/pubs/biographies.png" alt="Pipeline that builds explicit and implicit biographies from Wikidata" loading="lazy"></div>
+      <div class="body">
+        <span class="tile">Wiki Workshop<small>2026</small></span>
+        <p class="title">Explicit vs. Implicit Biographies: Evaluating and Adapting LLM Information Extraction on Wikidata-Derived Texts</p>
+        <p class="authors"><strong>A. Stramiglio</strong>, A. Schimmenti, V. Pasqual, M. van Erp, F. Sovrano, F. Vitali</p>
+        <p class="venue">arXiv:2509.14943, 2025 &middot; Wiki Workshop 2026</p>
+        <p class="buttons"><a href="https://arxiv.org/abs/2509.14943">[arXiv]</a> <a href="https://github.com/aschimmenti/xAi-KE-ImplicitKnowledge">[code]</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/pubs/cognitive_biases.png" alt="An unbiased and a biased version of the same software engineering dilemma" loading="lazy"></div>
+      <div class="body">
+        <span class="tile">arXiv<small>2025</small></span>
+        <p class="title">Is General-Purpose AI Reasoning Sensitive to Data-Induced Cognitive Biases? Dynamic Benchmarking on Typical Software Engineering Dilemmas</p>
+        <p class="authors">F. Sovrano, G. Dominici, R. Sevastjanova, <strong>A. Stramiglio</strong>, A. Bacchelli</p>
+        <p class="venue">arXiv:2508.11278, 2025</p>
+        <p class="buttons"><a href="https://arxiv.org/abs/2508.11278">[arXiv]</a> <a href="https://github.com/Francesco-Sovrano/PROBE-SWE">[code]</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/pubs/fast_ce.png" alt="A fast calibrated explanation: feature weights with uncertainty intervals" loading="lazy"></div>
+      <div class="body">
+        <span class="tile">WorldxAI<small>2025</small></span>
+        <p class="title">Fast Calibrated Explanations: Efficient and Uncertainty-Aware Explanations for Machine Learning Models</p>
+        <p class="authors">T. Löfström, F. R. Yapicioglu, <strong>A. Stramiglio</strong>, H. Löfström, F. Vitali</p>
+        <p class="venue">World Conference on Explainable AI (xAI 2025), CCIS, Springer</p>
+        <p class="buttons"><a href="https://link.springer.com/chapter/10.1007/978-3-032-08333-3_16">[paper]</a> <a href="https://arxiv.org/abs/2410.21129">[arXiv]</a> <a href="https://github.com/Moffran/calibrated_explanations">[code]</a></p>
+      </div>
+    </div>
+
+    <div class="pub">
+      <div class="thumb"><img src="images/pubs/conformasight.png" alt="Conformal feature importance on a breast cancer dataset" loading="lazy"></div>
+      <div class="body">
+        <span class="tile">WorldxAI<small>2024</small></span>
+        <p class="title">ConformaSight: Conformal Prediction-Based Global and Model-Agnostic Explainability Framework</p>
+        <p class="authors">F. R. Yapicioglu, <strong>A. Stramiglio</strong>, F. Vitali</p>
+        <p class="venue">World Conference on Explainable AI (xAI 2024), CCIS, Springer</p>
+        <p class="buttons"><a href="https://link.springer.com/chapter/10.1007/978-3-031-63800-8_14">[paper]</a> <a href="https://github.com/rabia174/ConformaSight">[code]</a></p>
+      </div>
+    </div>
+
+    <p class="collab">Collaborations with the University of Bologna (DISI and Computer Vision Lab), Jönköping University AI Lab (Sweden), KNAW Humanities Cluster (Netherlands), ETH Zurich, the University of Zurich and USI (Switzerland).</p>
+  </section>
+
+  <!-- ===== Playground ===== -->
+  <section id="playground-section">
+    <h2>Playground</h2>
+    <div class="stage tall" id="playground">
+      <canvas tabindex="0" aria-label="A small garden drawn in ASCII characters that you can walk around in"></canvas>
+      <span class="hint">drag to look around &middot; WASD or arrow keys to walk &middot; on a phone, drag up to walk</span>
+    </div>
+    <div class="modes"><a class="play" href="play.html">Play full screen: Daruma&rsquo;s wish &rarr;</a><button type="button" class="ascii-toggle" aria-pressed="false">ASCII view</button></div>
+  </section>
+
+  <!-- ===== Get in touch ===== -->
+  <section id="contact">
+    <h2>Get in touch</h2>
+    <p>I&rsquo;m always happy to talk about 3D reconstruction and generation, Gaussian Splatting, or how to evaluate ML models.
+      Feel free to reach out at <a href="mailto:alessandra.stramiglio@hotmail.it">alessandra.stramiglio@hotmail.it</a>.</p>
+  </section>
+
+</main>
+
+<footer>&copy; 2026 Alessandra Stramiglio &middot; Last updated: December 2026 &middot; 3D scenes made with <a href="https://threejs.org/">three.js</a> &middot; <a href="#top">Back to top &uarr;</a></footer>
+
+<dialog class="go-play" id="go-play" aria-labelledby="go-play-title">
+  <h3 id="go-play-title">Daruma&rsquo;s wish</h3>
+  <p>A small 3D game: you are a daruma and your eyes are still blank. It opens full screen in a new page.</p>
+  <div class="modes"><a class="play" href="play.html">Play &rarr;</a><button type="button" value="stay">Stay here</button></div>
+</dialog>
+<script>
+  // "Playground" in the menu leads to the game, after asking
+  (() => {
+    const link = document.querySelector('.topbar .nav-play'), dlg = document.getElementById('go-play');
+    if (!link || !dlg || !dlg.showModal) return;
+    link.addEventListener('click', (e) => { e.preventDefault(); dlg.showModal(); });
+    dlg.querySelector('button[value="stay"]').addEventListener('click', () => dlg.close());
+    dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });   // click outside the box
+  })();
+</script>
+
+<!-- Visitor count: GoatCounter (no cookies, no personal data). The code "alestrami" must match the account created at goatcounter.com. -->
+<script data-goatcounter="https://alestrami.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

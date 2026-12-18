@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+  <title>Daruma's wish &middot; Alessandra Stramiglio</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/" } }
+  </script>
+  <script type="module" src="js/game.js"></script>
+  <style>
+    :root { --accent: #2e8b6e; --gold: #ffe08a; --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, Helvetica, Arial, sans-serif; }
+    html, body { margin: 0; height: 100%; overflow: hidden; background: #0b0f14; color: #e9edf1; font-family: var(--sans); }
+    #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+    .panel { position: fixed; background: rgba(11, 15, 20, .78); border: 1px solid rgba(255, 255, 255, .12); border-radius: 12px; backdrop-filter: blur(6px); }
+    #hud { top: 14px; left: 14px; padding: 12px 16px; max-width: 290px; font-size: 14px; }
+    #hud h1 { font-size: 16px; margin: 0 0 6px; font-weight: 600; }
+    #eyes { display: flex; gap: 8px; margin: 4px 0 10px; }
+    #eyes span { width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 2px solid #7a6a5a; }
+    #eyes span.painted { background: radial-gradient(circle, #111 55%, #fff 58%); }
+    #steps { margin: 0; padding-left: 20px; line-height: 1.7; color: rgba(233, 237, 241, .55); }
+    #steps li.now { color: #fff; font-weight: 600; }
+    #steps li.done { color: var(--gold); text-decoration: line-through; text-decoration-color: rgba(255, 224, 138, .5); }
+    #tools { position: fixed; top: 14px; right: 14px; display: flex; gap: 8px; }
+    #tools a, #tools button {
+      font: inherit; font-size: 14px; padding: 6px 12px; border-radius: 999px; cursor: pointer; text-decoration: none;
+      background: rgba(11, 15, 20, .78); color: #e9edf1; border: 1px solid rgba(255, 255, 255, .2);
+    }
+    #tools button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); }
+    #toast {
+      position: fixed; left: 50%; bottom: 28px; transform: translate(-50%, 20px); opacity: 0;
+      padding: 10px 16px; font-size: 15px; transition: .35s; pointer-events: none; text-align: center; max-width: 80vw;
+    }
+    #toast.on { opacity: 1; transform: translate(-50%, 0); }
+    #joystick {
+      position: fixed; left: 24px; bottom: 24px; width: 110px; height: 110px; border-radius: 50%;
+      background: rgba(255, 255, 255, .08); border: 1px solid rgba(255, 255, 255, .25); touch-action: none; display: none;
+    }
+    #knob { position: absolute; left: 35px; top: 35px; width: 40px; height: 40px; border-radius: 50%; background: rgba(255, 255, 255, .55); }
+    @media (pointer: coarse) { #joystick { display: block; } #toast { bottom: 150px; } }
+    .overlay { position: fixed; inset: 0; display: grid; place-items: center; background: rgba(5, 8, 12, .6); }
+    .overlay[hidden] { display: none; }
+    #intro { place-items: end center; padding-bottom: 6vh; background: linear-gradient(transparent 45%, rgba(5, 8, 12, .7)); }
+    .card { padding: 26px 30px; max-width: 420px; text-align: center; position: static; }
+    .card h2 { margin: 0 0 10px; font-size: 24px; }
+    .card p { color: rgba(233, 237, 241, .8); line-height: 1.55; margin: 0 0 12px; }
+    .card .keys { font-size: 14px; color: rgba(233, 237, 241, .6); }
+    .card button, .card a {
+      font: inherit; margin: 8px 4px 0; padding: 9px 18px; border-radius: 999px; border: none; cursor: pointer;
+      background: var(--accent); color: #fff; text-decoration: none; display: inline-block;
+    }
+    .card .thanks { color: var(--gold); font-weight: 600; font-size: 17px; }
+    .card a.secondary { background: transparent; border: 1px solid rgba(255, 255, 255, .3); }
+  </style>
+</head>
+<body>
+  <canvas id="game" aria-label="A garden at night. You are a daruma doll."></canvas>
+
+  <div id="hud" class="panel">
+    <h1>Daruma's wish</h1>
+    <div id="eyes" aria-label="Eyes painted"><span></span><span></span></div>
+    <ol id="steps">
+      <li>Find the brush by the pond</li>
+      <li>Make a wish at the torii</li>
+      <li>Catch 6 fireflies <span id="counter">0/6</span></li>
+      <li>Go back to the torii</li>
+    </ol>
+  </div>
+
+  <div id="tools">
+    <button type="button" id="ascii" aria-pressed="false">ASCII view</button>
+    <button type="button" id="fullscreen" aria-label="Full screen">&#x26F6;</button>
+    <a href="index.html#playground-section">Back to the site</a>
+  </div>
+
+  <div id="toast" class="panel" role="status"></div>
+  <div id="joystick" aria-hidden="true"><div id="knob"></div></div>
+
+  <div id="intro" class="overlay">
+    <div class="card panel">
+      <h2>Daruma's wish</h2>
+      <p>You are a daruma, and your eyes are still blank. Find the brush, make a wish at the torii,
+        catch six fireflies to light the lanterns, and come back to paint your second eye.</p>
+      <p class="keys">W / S or &uarr; &darr; to roll &middot; A / D or &larr; &rarr; to turn &middot; drag to look around<br>
+        On a phone: use the joystick</p>
+      <button type="button" id="start">Start</button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay" hidden>
+    <div class="card panel">
+      <h2>Your wish came true</h2>
+      <p>Both eyes are painted. <em>Nanakorobi yaoki</em>: fall seven times, get up eight.</p>
+      <p class="thanks">Thanks for playing!</p>
+      <button type="button" id="again">Play again</button>
+      <a class="secondary" href="index.html#playground-section">Back to the site</a>
+    </div>
+  </div>
+<!-- Visitor count: GoatCounter (no cookies, no personal data). The code "alestrami" must match the account created at goatcounter.com. -->
+<script data-goatcounter="https://alestrami.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
